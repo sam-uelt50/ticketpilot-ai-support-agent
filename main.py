@@ -630,7 +630,7 @@ def main():
     gemini_client = create_gemini_client()
 
     print("=" * 60)
-    print("TICKETPILOT Ã¢â‚¬â€ MULTI-TOOL TRIAGE AGENT")
+    print("TICKETPILOT - MULTI-TOOL TRIAGE AGENT")
     print("=" * 60)
 
     results = []
