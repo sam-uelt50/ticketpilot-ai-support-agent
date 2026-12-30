@@ -1,32 +1,83 @@
-# TicketPilot — AI Customer Support Agent
+
+# TicketPilot - AI Customer Support Triage Agent
 
 TicketPilot is a Python-based AI customer support agent powered by Google's Gemini API and function calling.
 
-It enables users to retrieve order information and customer membership details through natural-language questions.
+It classifies support tickets, gathers relevant context using tools, and drafts customer-facing replies.
 
-### Core Features
-- Order status lookup using order IDs.
-- Customer membership lookup using email addresses.
-- Gemini-powered function calling and tool selection.
-- Python execution of AI-requested tools.
-- Tool results returned to Gemini for response generation.
-- Sequential multi-tool execution for questions requiring multiple data sources.
-- Input validation and structured error handling.
-- Interactive command-line conversation loop.
+## Features
 
-### Optional Stretch Goal
-Implemented a second independent customer lookup tool and integrated it with the original order lookup tool. TicketPilot can retrieve an order's customer email, use it to look up membership information, and combine both results into a single response.
+- Processes 12 sample support tickets.
+- Classifies tickets as billing, shipping, bug, or other.
+- Supports multi-turn tool calling.
+- Retrieves mock order and customer information.
+- Checks refund eligibility using a mock policy.
+- Limits execution to 5 tool-call rounds per ticket.
+- Retries temporary Gemini API errors.
+- Logs tool calls, arguments, and results.
 
-### Technology Stack
+## Available Tools
+
+| Tool | Purpose |
+|---|---|
+| classify_ticket_category | Classifies support tickets. |
+| lookup_order_status | Retrieves order information. |
+| lookup_customer | Retrieves customer membership details. |
+| check_refund_eligibility | Checks mock refund eligibility. |
+
+## Technology Stack
+
 - Python
 - Google Gemini API
 - Google Gen AI SDK
 - python-dotenv
 
-### Example
-**User:** What's the status of order A123, and what membership does its customer have?
+## Setup
 
-**TicketPilot:** Order A123 has been shipped and is estimated for delivery on December 26, 2026. The customer has a Premium membership.
+Install dependencies:
 
-### Project Scope
-This is a learning project using mock order and customer databases. It demonstrates AI function calling, tool execution, multi-tool orchestration, input validation, and structured error handling.
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+## Run the Agent
+
+Process all tickets:
+
+```bash
+python main.py
+```
+
+Process a limited number:
+
+```bash
+python main.py --limit 3
+```
+
+Process one ticket:
+
+```bash
+python main.py --ticket-id T002
+```
+
+## Safety Test
+
+Run:
+
+```bash
+python test_safety_cap.py
+```
+
+The test uses a fake Gemini client to verify that execution stops when the tool-call limit is reached.
+
+## Project Scope
+
+This is a learning project using mock order and customer databases. Refund eligibility means eligible for review, not that a refund has been approved or issued.
+
+All customer replies are drafts. The application does not send messages, process payments, or issue refunds.

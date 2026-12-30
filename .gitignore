@@ -1,4 +1,20 @@
+# Environment and secrets
 .env
+.env.*
+
+# Python environment and cache
 venv/
 __pycache__/
 *.pyc
+
+# Editor settings
+.vscode/
+
+# Backup files
+*.bak
+*-backup.py
+main-before-retry.py
+main.week2-backup.py
+
+# Local execution logs
+week2-*.log

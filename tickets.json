@@ -1,0 +1,86 @@
+[
+  {
+    "ticket_id": "T001",
+    "subject": "Where is my package?",
+    "body": "Hi, I ordered a product but I still haven't received it. Can you check the tracking status for order A123?",
+    "customer_email": "john@example.com",
+    "order_id": "A123"
+  },
+  {
+    "ticket_id": "T002",
+    "subject": "Refund for delivered order",
+    "body": "My order C789 was delivered on December 20. I would like a refund. Please check whether I qualify.",
+    "customer_email": "michael@example.com",
+    "order_id": "C789"
+  },
+  {
+    "ticket_id": "T003",
+    "subject": "Duplicate payment",
+    "body": "I noticed that my account was charged twice for order B456. Please investigate this billing issue.",
+    "customer_email": "sarah@example.com",
+    "order_id": "B456"
+  },
+  {
+    "ticket_id": "T004",
+    "subject": "Tracking page crashes",
+    "body": "Whenever I enter order F987 into the tracking page, the application crashes and displays an unexpected error.",
+    "customer_email": "emma@example.com",
+    "order_id": "F987"
+  },
+  {
+    "ticket_id": "T005",
+    "subject": "Refund missing after cancellation",
+    "body": "My order D321 was cancelled, but I haven't received my money back. Can you check the order and refund eligibility?",
+    "customer_email": "alice@example.com",
+    "order_id": "D321"
+  },
+  {
+    "ticket_id": "T006",
+    "subject": "Order has not been dispatched",
+    "body": "My order F987 is still pending. When will it be shipped? I need an update on delivery.",
+    "customer_email": "emma@example.com",
+    "order_id": "F987"
+  },
+  {
+    "ticket_id": "T007",
+    "subject": "Can I get a refund?",
+    "body": "I want to cancel my purchase and get a refund for order A123. Please check whether this is possible.",
+    "customer_email": "john@example.com",
+    "order_id": "A123"
+  },
+  {
+    "ticket_id": "T008",
+    "subject": "Request for purchase invoice",
+    "body": "Could you help me obtain an invoice or payment receipt for order B456?",
+    "customer_email": "sarah@example.com",
+    "order_id": "B456"
+  },
+  {
+    "ticket_id": "T009",
+    "subject": "Unable to reset password",
+    "body": "I cannot reset my account password. The reset page shows an error every time I submit my email address.",
+    "customer_email": "alice@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T010",
+    "subject": "Membership information",
+    "body": "Could you check my account and tell me which membership plan I currently have?",
+    "customer_email": "john@example.com",
+    "order_id": null
+  },
+  {
+    "ticket_id": "T011",
+    "subject": "Package marked delivered but not received",
+    "body": "My order C789 is marked as delivered, but I cannot find the package. Please investigate its delivery status.",
+    "customer_email": "michael@example.com",
+    "order_id": "C789"
+  },
+  {
+    "ticket_id": "T012",
+    "subject": "Damaged item and refund request",
+    "body": "The item I received for order C789 is damaged. I would like to know whether I am eligible for a refund.",
+    "customer_email": "michael@example.com",
+    "order_id": "C789"
+  }
+]

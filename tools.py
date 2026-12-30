@@ -171,3 +171,96 @@ def lookup_customer(email: str) -> dict:
         "email": customer["email"],
         "membership": customer["membership"]
     }
+# --------------------------------------------------
+# TOOL 3: CLASSIFY SUPPORT TICKET
+# --------------------------------------------------
+
+def classify_ticket_category(text: str) -> str:
+    """
+    Classify a support ticket using simple keyword matching.
+
+    Returns: billing, shipping, bug, or other.
+    """
+
+    if not isinstance(text, str):
+        return "other"
+
+    text = text.lower()
+
+    bug_keywords = [
+        "crash", "crashes", "error", "bug",
+        "not working", "technical issue",
+        "reset password", "fails", "failure",
+        "exception"
+    ]
+
+    billing_keywords = [
+        "refund", "payment", "charged",
+        "billing", "invoice", "receipt",
+        "transaction", "duplicate charge"
+    ]
+
+    shipping_keywords = [
+        "shipping", "shipment", "package",
+        "delivery", "delivered", "tracking",
+        "shipped", "dispatch", "courier",
+        "arrival", "received"
+    ]
+
+    if any(word in text for word in bug_keywords):
+        return "bug"
+
+    if any(word in text for word in billing_keywords):
+        return "billing"
+
+    if any(word in text for word in shipping_keywords):
+        return "shipping"
+
+    return "other"
+
+
+# --------------------------------------------------
+# TOOL 4: CHECK REFUND ELIGIBILITY
+# --------------------------------------------------
+
+def check_refund_eligibility(order_id: str) -> dict:
+    """
+    Check whether an order qualifies for a refund review
+    under our mock refund policy.
+
+    Delivered and cancelled orders are eligible.
+    """
+
+    if not isinstance(order_id, str) or not order_id.strip():
+        return {
+            "found": False,
+            "eligible": False,
+            "message": "A valid order ID is required."
+        }
+
+    order_id = order_id.strip().upper()
+    order = ORDERS.get(order_id)
+
+    if not order:
+        return {
+            "found": False,
+            "eligible": False,
+            "order_id": order_id,
+            "message": "Order not found."
+        }
+
+    refundable_statuses = ["delivered", "cancelled"]
+
+    eligible = order["status"].lower() in refundable_statuses
+
+    return {
+        "found": True,
+        "order_id": order_id,
+        "status": order["status"],
+        "eligible": eligible,
+        "message": (
+            "Eligible for refund review."
+            if eligible
+            else "Not eligible yet under the mock refund policy."
+        )
+    }
